@@ -95,6 +95,14 @@ export class GymApiService {
     return this.http.delete(`${this.api}/promociones/${id}`, { headers: this.headers() });
   }
 
+
+  validarPromocion(id: number, precioOriginal: number): Observable<any> {
+    return this.http.post(
+      `${this.api}/promociones/${id}/validar`,
+      { precioOriginal },
+      { headers: this.headers() }
+    );
+  }
   // USUARIOS
   listarUsuarios(): Observable<any[]> {
     return this.http.get<any[]>(`${this.api}/usuarios`, { headers: this.headers() });
@@ -106,5 +114,23 @@ export class GymApiService {
 
   eliminarUsuario(id: number): Observable<any> {
     return this.http.delete(`${this.api}/usuarios/${id}`, { headers: this.headers() });
+  }
+
+  // INSCRIPCIONES
+  listarInscripciones(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.api}/inscripciones`, { headers: this.headers() });
+  }
+
+  crearInscripcion(datos: { usuarioId: number; membresiaId: number }): Observable<any> {
+    return this.http.post(`${this.api}/inscripciones`, datos, { headers: this.headers() });
+  }
+
+  // ASIGNACIONES DE RUTINAS
+  listarAsignacionesRutinas(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.api}/asignaciones-rutinas`, { headers: this.headers() });
+  }
+
+  crearAsignacionRutina(datos: { usuarioId: number; rutinaId: number }): Observable<any> {
+    return this.http.post(`${this.api}/asignaciones-rutinas`, datos, { headers: this.headers() });
   }
 }

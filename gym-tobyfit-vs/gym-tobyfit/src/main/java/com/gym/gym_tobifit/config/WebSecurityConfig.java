@@ -65,6 +65,7 @@ public class WebSecurityConfig {
                                 "/api/promociones/**"
                         ).permitAll()
                         .requestMatchers("/api/usuarios", "/api/usuarios/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/promociones/*/validar").authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/productos/**", "/api/membresias/**",
                                 "/api/rutinas/**", "/api/promociones/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/productos/**", "/api/membresias/**",

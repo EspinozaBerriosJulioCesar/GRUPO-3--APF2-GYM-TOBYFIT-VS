@@ -22,6 +22,10 @@ export class App implements OnInit {
   rutinas: any[] = [];
   promociones: any[] = [];
   usuarios: any[] = [];
+  inscripciones: any[] = [];
+  inscripcionForm: any = { usuarioId: null, membresiaId: null };
+  asignacionesRutinas: any[] = [];
+  asignacionRutinaForm: any = { usuarioId: null, rutinaId: null };
 
   loginForm: any = { correo: '', contrasena: '' };
 
@@ -58,6 +62,9 @@ export class App implements OnInit {
     precio: 0, activa: true
   };
 
+  promocionValidacion: any = { id: null, precioOriginal: 0 };
+  resultadoValidacionPromocion: any = null;
+  cargandoValidacionPromocion = false;
   constructor(private api: GymApiService, private cdr: ChangeDetectorRef) {}
 
   get sesionActiva(): boolean {
@@ -85,7 +92,7 @@ export class App implements OnInit {
   }
 
   mostrar(vista: string): void {
-    if (vista === 'usuarios' && !this.esAdmin) {
+    if ((vista === 'usuarios' || vista === 'inscripciones' || vista === 'asignaciones') && !this.esAdmin) {
       this.error = 'Solo el administrador puede gestionar usuarios.';
       return;
     }
@@ -98,6 +105,16 @@ export class App implements OnInit {
     if (vista === 'rutinas') this.cargarRutinas();
     if (vista === 'promociones') this.cargarPromociones();
     if (vista === 'usuarios') this.cargarUsuarios();
+    if (vista === 'inscripciones') {
+      this.cargarMembresias();
+      this.cargarUsuarios();
+      this.cargarInscripciones();
+    }
+    if (vista === 'asignaciones') {
+      this.cargarUsuarios();
+      this.cargarRutinas();
+      this.cargarAsignacionesRutinas();
+    }
   }
 
   private resultado(exito: string, accion: any, alFinalizar?: () => void): void {
@@ -336,6 +353,106 @@ export class App implements OnInit {
     };
   }
 
+  validarYAplicarPromocion(): void {
+    const id = Number(this.promocionValidacion.id);
+    const precioOriginal = Number(this.promocionValidacion.precioOriginal);
+
+    this.error = '';
+    this.mensaje = '';
+    this.resultadoValidacionPromocion = null;
+
+    if (!id || !Number.isFinite(precioOriginal) || precioOriginal <= 0) {
+      this.error = 'Selecciona una promoción e ingresa un precio original mayor que cero.';
+      return;
+    }
+
+    this.cargandoValidacionPromocion = true;
+
+    this.api.validarPromocion(id, precioOriginal).subscribe({
+      next: (respuesta: any) => {
+        this.resultadoValidacionPromocion = respuesta;
+        this.cargandoValidacionPromocion = false;
+        this.cdr.markForCheck();
+      },
+      error: (e: any) => {
+        this.cargandoValidacionPromocion = false;
+        this.error = e.error?.mensaje || e.error?.message ||
+          'No se pudo validar la promoción. Comprueba tu sesión y vuelve a intentarlo.';
+        this.cdr.markForCheck();
+      }
+    });
+  }
+  // --- INSCRIPCIONES ---
+  cargarInscripciones(): void {
+    if (!this.esAdmin) {
+      this.inscripciones = [];
+      return;
+    }
+    this.api.listarInscripciones().subscribe({
+      next: (r: any[]) => {
+        this.inscripciones = r || [];
+        this.cdr.markForCheck();
+      },
+      error: () => {
+        this.error = 'No se pudieron cargar las inscripciones.';
+        this.cdr.markForCheck();
+      }
+    });
+  }
+
+  guardarInscripcion(): void {
+    if (!this.inscripcionForm.usuarioId || !this.inscripcionForm.membresiaId) {
+      this.error = 'Selecciona un usuario y una membresía.';
+      return;
+    }
+    this.resultado(
+      'Inscripción registrada correctamente.',
+      this.api.crearInscripcion({
+        usuarioId: Number(this.inscripcionForm.usuarioId),
+        membresiaId: Number(this.inscripcionForm.membresiaId)
+      }),
+      () => {
+        this.inscripcionForm = { usuarioId: null, membresiaId: null };
+        this.cargarInscripciones();
+      }
+    );
+  }
+  // --- ASIGNACIONES DE RUTINAS ---
+  cargarAsignacionesRutinas(): void {
+    if (!this.esAdmin) {
+      this.asignacionesRutinas = [];
+      return;
+    }
+    this.api.listarAsignacionesRutinas().subscribe({
+      next: (r: any[]) => {
+        this.asignacionesRutinas = r || [];
+        this.cdr.markForCheck();
+      },
+      error: () => {
+        this.error = 'No se pudieron cargar las asignaciones de rutinas.';
+        this.cdr.markForCheck();
+      }
+    });
+  }
+
+  guardarAsignacionRutina(): void {
+    if (!this.asignacionRutinaForm.usuarioId || !this.asignacionRutinaForm.rutinaId) {
+      this.error = 'Selecciona un usuario y una rutina.';
+      return;
+    }
+
+    this.resultado(
+      'Rutina asignada correctamente.',
+      this.api.crearAsignacionRutina({
+        usuarioId: Number(this.asignacionRutinaForm.usuarioId),
+        rutinaId: Number(this.asignacionRutinaForm.rutinaId)
+      }),
+      () => {
+        this.asignacionRutinaForm = { usuarioId: null, rutinaId: null };
+        this.cargarAsignacionesRutinas();
+      }
+    );
+  }
   // --- USUARIOS ---
   cargarUsuarios(): void {
     if (!this.esAdmin) { this.usuarios = []; return; }

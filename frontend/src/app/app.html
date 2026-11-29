@@ -1,4 +1,4 @@
-<div class="app-layout">
+﻿<div class="app-layout">
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-icon">T</div>
@@ -13,12 +13,14 @@
     <nav class="navigation">
       <button class="nav-item" [class.active]="vista === 'inicio'" (click)="mostrar('inicio')">▦ Panel principal</button>
       <button class="nav-item" *ngIf="esAdmin" [class.active]="vista === 'usuarios'" (click)="mostrar('usuarios')">♙ Usuarios</button>
+      <button class="nav-item" *ngIf="esAdmin" [class.active]="vista === 'inscripciones'" (click)="mostrar('inscripciones')">Inscripciones</button>
+      <button class="nav-item" *ngIf="esAdmin" [class.active]="vista === 'asignaciones'" (click)="mostrar('asignaciones')">Asignación de rutinas</button>
       <button class="nav-item" [class.active]="vista === 'productos'" (click)="mostrar('productos')">▣ Productos</button>
       <button class="nav-item" [class.active]="vista === 'membresias'" (click)="mostrar('membresias')">◇ Membresías</button>
       <button class="nav-item" [class.active]="vista === 'rutinas'" (click)="mostrar('rutinas')">▤ Rutinas</button>
       <button class="nav-item" [class.active]="vista === 'promociones'" (click)="mostrar('promociones')">★ Promociones</button>
       <button class="nav-item" [class.active]="vista === 'login'" (click)="mostrar('login')">↪ Iniciar sesión</button>
-      <button class="nav-item" [class.active]="vista === 'registro'" (click)="mostrar('registro')">＋ Registrarse</button>
+      <button class="nav-item" [class.active]="vista === 'registro'" (click)="mostrar('registro')">+ Registrarse</button>
     </nav>
 
     <div class="sidebar-bottom">
@@ -226,6 +228,143 @@
       </div>
     </section>
 
+    <!-- INSCRIPCIONES -->
+    <section class="management" *ngIf="vista === 'inscripciones' && esAdmin">
+      <h2>Gestión de inscripciones</h2>
+
+      <form #fInscripcion="ngForm" (ngSubmit)="fInscripcion.valid && guardarInscripcion()">
+        <div class="form-grid">
+          <div>
+            <label for="insUsuario">Seleccionar usuario</label>
+            <select id="insUsuario" name="insUsuario"
+              [(ngModel)]="inscripcionForm.usuarioId" required>
+              <option [ngValue]="null">Seleccionar usuario</option>
+              <option *ngFor="let u of usuarios" [ngValue]="u.id">
+                {{u.nombre}} {{u.apellido}} - {{u.correo}}
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label for="insMembresia">Seleccionar membresía</label>
+            <select id="insMembresia" name="insMembresia"
+              [(ngModel)]="inscripcionForm.membresiaId" required>
+              <option [ngValue]="null">Seleccionar membresía</option>
+              <option *ngFor="let m of membresias" [ngValue]="m.id" [disabled]="!m.activa">
+                {{m.nombre}} - {{m.duracionDias}} días - S/ {{m.precio}}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <button class="primary-button" [disabled]="fInscripcion.invalid">
+          Registrar inscripción
+        </button>
+      </form>
+
+      <h3>Inscripciones registradas</h3>
+      <button class="secondary-button" type="button" (click)="cargarInscripciones()">
+        Actualizar lista
+      </button>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Usuario</th>
+              <th>Membresía</th>
+              <th>Inicio</th>
+              <th>Vencimiento</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let i of inscripciones">
+              <td>{{i.id}}</td>
+              <td>{{i.usuario?.nombre}} {{i.usuario?.apellido}}</td>
+              <td>{{i.membresia?.nombre}}</td>
+              <td>{{i.fechaInicio}}</td>
+              <td>{{i.fechaVencimiento}}</td>
+              <td>{{i.estado}}</td>
+            </tr>
+            <tr *ngIf="inscripciones.length === 0">
+              <td colspan="6" style="text-align:center;color:#94a3b8;">
+                No hay inscripciones registradas.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <!-- ASIGNACIONES DE RUTINAS -->
+    <section class="management" *ngIf="vista === 'asignaciones' && esAdmin">
+      <h2>Asignación de rutinas</h2>
+      <p>Asigna un plan de entrenamiento a un usuario registrado.</p>
+
+      <form #fAsignacion="ngForm" (ngSubmit)="fAsignacion.valid && guardarAsignacionRutina()">
+        <div class="form-grid">
+          <div>
+            <label for="asigUsuario">Seleccionar usuario</label>
+            <select id="asigUsuario" name="asigUsuario"
+              [(ngModel)]="asignacionRutinaForm.usuarioId" required>
+              <option [ngValue]="null">Seleccionar usuario</option>
+              <option *ngFor="let u of usuarios" [ngValue]="u.id" [disabled]="u.rol !== 'USUARIO'">
+                {{u.nombre}} {{u.apellido}} - {{u.correo}}
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label for="asigRutina">Seleccionar rutina</label>
+            <select id="asigRutina" name="asigRutina"
+              [(ngModel)]="asignacionRutinaForm.rutinaId" required>
+              <option [ngValue]="null">Seleccionar rutina</option>
+              <option *ngFor="let r of rutinas" [ngValue]="r.id">
+                {{r.nombre}} - {{r.nivel}} - {{r.duracionSemanas}} semanas
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <button class="primary-button" [disabled]="fAsignacion.invalid">
+          Asignar rutina
+        </button>
+      </form>
+
+      <h3>Asignaciones registradas</h3>
+      <button class="secondary-button" type="button" (click)="cargarAsignacionesRutinas()">
+        Actualizar lista
+      </button>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Usuario</th>
+              <th>Rutina</th>
+              <th>Fecha de asignación</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let a of asignacionesRutinas">
+              <td>{{a.id}}</td>
+              <td>{{a.usuario?.nombre}} {{a.usuario?.apellido}}</td>
+              <td>{{a.rutina?.nombre}}</td>
+              <td>{{a.fechaAsignacion}}</td>
+              <td>{{a.estado}}</td>
+            </tr>
+            <tr *ngIf="asignacionesRutinas.length === 0">
+              <td colspan="5" style="text-align:center;color:#94a3b8;">
+                No hay asignaciones registradas.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
     <!-- PRODUCTOS -->
     <section class="management" *ngIf="vista === 'productos'">
       <h2>Gestión de productos</h2>
@@ -330,7 +469,47 @@
         <button type="button" class="secondary-button" (click)="nuevaPromocion()">Limpiar</button>
       </form>
 
-      <h3>Promociones registradas</h3>
+            <section class="management" *ngIf="sesionActiva">
+        <h3>Comprobar una promoción</h3>
+        <p>Selecciona una promoción vigente e ingresa el precio normal del producto o servicio.</p>
+        <form (ngSubmit)="validarYAplicarPromocion()">
+          <div class="form-grid">
+            <div>
+              <label for="validarPromoId">Promoción</label>
+              <select id="validarPromoId" name="validarPromoId"
+                [(ngModel)]="promocionValidacion.id" required>
+                <option [ngValue]="null">Selecciona una promoción</option>
+                <option *ngFor="let promo of promociones" [ngValue]="promo.id">
+                  {{promo.nombre}} - S/ {{promo.precio}}
+                </option>
+              </select>
+            </div>
+            <div>
+              <label for="precioOriginal">Precio original (S/)</label>
+              <input id="precioOriginal" name="precioOriginal" type="number"
+                [(ngModel)]="promocionValidacion.precioOriginal"
+                min="0.01" step="0.01" required>
+            </div>
+          </div>
+          <button class="primary-button" type="submit"
+            [disabled]="cargandoValidacionPromocion">
+            {{cargandoValidacionPromocion ? 'Validando...' : 'Validar promoción'}}
+          </button>
+        </form>
+
+        <div *ngIf="resultadoValidacionPromocion as resultadoPromo"
+          class="alert" [ngClass]="resultadoPromo.valida ? 'success' : 'danger'">
+          <strong>{{resultadoPromo.valida ? 'Promoción válida' : 'Promoción no válida'}}</strong>
+          <p>{{resultadoPromo.mensaje}}</p>
+          <div *ngIf="resultadoPromo.valida">
+            <p>Precio original: S/ {{resultadoPromo.precioOriginal}}</p>
+            <p>Precio promocional: S/ {{resultadoPromo.precioPromocional}}</p>
+            <p>Ahorro: S/ {{resultadoPromo.ahorro}}</p>
+            <p>Descuento: {{resultadoPromo.porcentajeDescuento}}%</p>
+          </div>
+        </div>
+      </section>
+<h3>Promociones registradas</h3>
       <button class="secondary-button" (click)="cargarPromociones()">Actualizar lista</button>
       <div class="table-wrap">
         <table>
@@ -362,3 +541,5 @@
     </footer>
   </main>
 </div>
+
+

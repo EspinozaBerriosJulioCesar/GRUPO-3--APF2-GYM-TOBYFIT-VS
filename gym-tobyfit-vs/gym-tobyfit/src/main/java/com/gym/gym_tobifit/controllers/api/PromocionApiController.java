@@ -1,5 +1,6 @@
 package com.gym.gym_tobifit.controllers.api;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -13,6 +14,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.gym.gym_tobifit.dto.ValidarPromocionRequest;
+import com.gym.gym_tobifit.dto.ValidarPromocionResponse;
 import com.gym.gym_tobifit.models.Promocion;
 import com.gym.gym_tobifit.services.PromocionService;
 
@@ -72,5 +75,19 @@ public class PromocionApiController {
         service.eliminar(id);
         return ResponseEntity.noContent().build();
     }
-}
 
+    @PostMapping("/{id}/validar")
+    public ResponseEntity<ValidarPromocionResponse> validar(
+            @PathVariable Long id,
+            @RequestBody ValidarPromocionRequest solicitud) {
+
+        if (solicitud == null || solicitud.precioOriginal() == null) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        return service.buscarPorId(id)
+                .map(promocion -> ResponseEntity.ok(
+                        service.validar(promocion, solicitud.precioOriginal())))
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+}
