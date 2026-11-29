@@ -65,6 +65,25 @@ export class App implements OnInit {
   promocionValidacion: any = { id: null, precioOriginal: 0 };
   resultadoValidacionPromocion: any = null;
   cargandoValidacionPromocion = false;
+
+  slideActual = 0;
+  menuMovilAbierto = false;
+
+  slideSiguiente(): void {
+    this.slideActual = (this.slideActual + 1) % 3;
+    this.cdr.markForCheck();
+  }
+
+  slideAnterior(): void {
+    this.slideActual = (this.slideActual - 1 + 3) % 3;
+    this.cdr.markForCheck();
+  }
+
+  toggleMenuMovil(): void {
+    this.menuMovilAbierto = !this.menuMovilAbierto;
+    this.cdr.markForCheck();
+  }
+
   constructor(private api: GymApiService, private cdr: ChangeDetectorRef) {}
 
   get sesionActiva(): boolean {
@@ -92,6 +111,7 @@ export class App implements OnInit {
   }
 
   mostrar(vista: string): void {
+    this.menuMovilAbierto = false;
     if ((vista === 'usuarios' || vista === 'inscripciones' || vista === 'asignaciones') && !this.esAdmin) {
       this.error = 'Solo el administrador puede gestionar usuarios.';
       return;
@@ -186,7 +206,12 @@ export class App implements OnInit {
   cargarMembresias(): void {
     this.api.listarMembresias().subscribe({
       next: (r: any[]) => { this.membresias = r || []; this.cdr.markForCheck(); },
-      error: () => { this.error = 'No se pudieron cargar las membresías.'; this.cdr.markForCheck(); }
+      error: () => {
+        if (this.vista === 'membresias') {
+          this.error = 'No se pudieron cargar las membresías.';
+        }
+        this.cdr.markForCheck();
+      }
     });
   }
 
@@ -225,7 +250,12 @@ export class App implements OnInit {
   cargarProductos(): void {
     this.api.listarProductos().subscribe({
       next: (r: any[]) => { this.productos = r || []; this.cdr.markForCheck(); },
-      error: () => { this.error = 'No se pudieron cargar los productos.'; this.cdr.markForCheck(); }
+      error: () => {
+        if (this.vista === 'productos') {
+          this.error = 'No se pudieron cargar los productos.';
+        }
+        this.cdr.markForCheck();
+      }
     });
   }
 
@@ -265,7 +295,12 @@ export class App implements OnInit {
   cargarRutinas(): void {
     this.api.listarRutinas().subscribe({
       next: (r: any[]) => { this.rutinas = r || []; this.cdr.markForCheck(); },
-      error: () => { this.error = 'No se pudieron cargar las rutinas.'; this.cdr.markForCheck(); }
+      error: () => {
+        if (this.vista === 'rutinas') {
+          this.error = 'No se pudieron cargar las rutinas.';
+        }
+        this.cdr.markForCheck();
+      }
     });
   }
 
@@ -308,7 +343,12 @@ export class App implements OnInit {
   cargarPromociones(): void {
     this.api.listarPromociones().subscribe({
       next: (r: any[]) => { this.promociones = r || []; this.cdr.markForCheck(); },
-      error: () => { this.error = 'No se pudieron cargar las promociones.'; this.cdr.markForCheck(); }
+      error: () => {
+        if (this.vista === 'promociones') {
+          this.error = 'No se pudieron cargar las promociones.';
+        }
+        this.cdr.markForCheck();
+      }
     });
   }
 

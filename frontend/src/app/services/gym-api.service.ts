@@ -13,9 +13,21 @@ export class GymApiService {
 
   private headers(): HttpHeaders {
     const token = localStorage.getItem('token');
-    return token
-      ? new HttpHeaders({ Authorization: `Bearer ${token}` })
-      : new HttpHeaders();
+    if (!token) return new HttpHeaders();
+
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      if (Number(payload.exp) * 1000 <= Date.now()) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('rol');
+        return new HttpHeaders();
+      }
+      return new HttpHeaders({ Authorization: `Bearer ${token}` });
+    } catch {
+      localStorage.removeItem('token');
+      localStorage.removeItem('rol');
+      return new HttpHeaders();
+    }
   }
 
   // AUTENTICACIÓN
