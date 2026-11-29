@@ -1,0 +1,326 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>Documento de Sustentación - Procesos de Negocio</title>
+<!--[if gte mso 9]>
+<xml>
+<w:WordDocument>
+<w:View>Print</w:View>
+<w:Zoom>100</w:Zoom>
+<w:DoNotOptimizeForBrowser/>
+</w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page {
+    size: A4;
+    margin: 2.5cm 2.5cm 2.5cm 2.5cm;
+    mso-header-margin: 35.4pt;
+    mso-footer-margin: 35.4pt;
+  }
+  body {
+    font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1e293b;
+  }
+  h1 {
+    font-size: 20pt;
+    font-weight: bold;
+    color: #0f172a;
+    border-bottom: 3px solid #65a30d;
+    padding-bottom: 6px;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: 15pt;
+    font-weight: bold;
+    color: #1e3a1e;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    border-left: 5px solid #65a30d;
+    padding-left: 10px;
+  }
+  h3 {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #334155;
+    margin-top: 16px;
+    margin-bottom: 6px;
+  }
+  p {
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+  .app-link {
+    font-size: 13pt;
+    font-weight: bold;
+    color: #15803d;
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    display: inline-block;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px 0;
+    font-size: 10pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 9px 12px;
+    text-align: left;
+  }
+  th {
+    background-color: #1e293b;
+    color: #ffffff;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 9pt;
+    letter-spacing: 0.5px;
+  }
+  tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+  .ruta-box {
+    background-color: #f1f5f9;
+    border-left: 4px solid #3b82f6;
+    padding: 8px 12px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 9.5pt;
+    color: #0f172a;
+    margin: 6px 0 10px 0;
+  }
+  .code-snippet {
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 9.5pt;
+    margin: 6px 0 14px 0;
+  }
+  .code-snippet .line-num {
+    color: #a3e635;
+    font-weight: bold;
+    margin-right: 8px;
+  }
+  .screenshot-box {
+    border: 2px dashed #94a3b8;
+    background-color: #f8fafc;
+    padding: 35px 20px;
+    text-align: center;
+    border-radius: 8px;
+    margin: 18px 0 28px 0;
+    color: #475569;
+  }
+  .screenshot-box .title {
+    font-size: 11pt;
+    font-weight: bold;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+  .screenshot-box .desc {
+    font-size: 9pt;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+
+<h1>DOCUMENTO DE SUSTENTACIÓN: 3 PROCESOS DE NEGOCIO (NO CRUD)</h1>
+<p style="font-size: 12pt; color: #475569; margin-bottom: 16px;">Sistema de Gestión Gym TobyFit — Implementado con Spring Boot JPA y Angular</p>
+
+<div class="app-link">
+  Enlace de la aplicación web: <u>http://localhost:4200/</u>
+</div>
+
+<hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 16px 0 20px 0;">
+
+<h2>1. Roles y Credenciales de Acceso</h2>
+<p>Cuentas registradas en el sistema para la prueba de permisos y ejecución de operaciones:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 15%;">Rol</th>
+      <th style="width: 25%;">Correo</th>
+      <th style="width: 20%;">Contraseña</th>
+      <th style="width: 40%;">Permisos en el Sistema</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>ADMIN</b></td>
+      <td><code>admin.jwt@tobyfit.local</code></td>
+      <td><code>DemoAdmin2026!</code></td>
+      <td>CRUD completo en membresías, productos, promociones, rutinas y gestión de usuarios; además de la ejecución de procesos de negocio (inscripciones y asignaciones).</td>
+    </tr>
+    <tr>
+      <td><b>USUARIO</b></td>
+      <td><code>usuario.jwt@tobyfit.local</code></td>
+      <td><code>DemoUsuario2026!</code></td>
+      <td>Consulta de catálogos y rutinas públicas, más simulación y verificación de descuentos en promociones.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>2. Conexión a la Base de Datos y Comunicación con la Interfaz</h2>
+
+<h3>A. Conexión de Spring Boot con MySQL</h3>
+<div class="ruta-box">
+  <b>RUTA:</b> gym-tobyfit-vs &rarr; gym-tobyfit &rarr; src &rarr; main &rarr; resources &rarr; application.properties
+</div>
+<div class="code-snippet">
+  <div><span class="line-num">5:</span>spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/gym_tobyfit}</div>
+  <div><span class="line-num">6:</span>spring.datasource.username=${DB_USER:root}</div>
+  <div><span class="line-num">7:</span>spring.datasource.password=${DB_PASSWORD:}</div>
+  <div><span class="line-num">8:</span>spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver</div>
+</div>
+
+<h3>B. Conexión de la Interfaz Angular con el Backend Spring Boot</h3>
+<p><i>Aclaración técnica: Spring Boot no tiene interfaz visual propia; es una API REST que expone endpoints en formato JSON. La interfaz visual está construida al 100% en Angular. Angular se conecta enviando peticiones HTTP mediante la ruta base definida en su servicio:</i></p>
+<div class="ruta-box">
+  <b>RUTA:</b> frontend &rarr; src &rarr; app &rarr; services &rarr; gym-api.service.ts
+</div>
+<div class="code-snippet">
+  <div><span class="line-num">10:</span>private readonly api = 'http://localhost:8081/api';</div>
+</div>
+
+<hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 24px 0;">
+
+<h2>3. Implementación de los 3 Procesos de Negocio (No CRUD)</h2>
+
+<!-- PROCESO 1 -->
+<h3>Proceso #1: Inscripción y Activación de Membresías de Socios</h3>
+<p><b>¿Por qué cumple como proceso de negocio (no CRUD)?</b><br>
+No es un guardado plano. Ejecuta lógica de negocio transaccional con <code>@Transactional</code>: consulta el historial de membresías del cliente, actualiza de forma automática a estado <code>VENCIDA</code> aquellas que hayan caducado por fecha, valida que el socio no posea ya una membresía activa vigente (regla anti-solapamiento) y calcula automáticamente la <code>fechaVencimiento</code> sumando la duración en días a la fecha actual (<code>LocalDate.now()</code>).</p>
+
+<p><b>Ubicación en el Backend (Spring JPA):</b></p>
+<ul>
+  <li><b>Lógica del Proceso y Cálculos (Líneas 32 a 90):</b><br>
+    <div class="ruta-box">gym-tobyfit-vs &rarr; gym-tobyfit &rarr; src &rarr; main &rarr; java &rarr; com &rarr; gym &rarr; gym_tobifit &rarr; services &rarr; InscripcionService.java</div>
+  </li>
+  <li><b>Controlador REST (Líneas 41 a 58):</b><br>
+    <div class="ruta-box">gym-tobyfit-vs &rarr; gym-tobyfit &rarr; src &rarr; main &rarr; java &rarr; com &rarr; gym &rarr; gym_tobifit &rarr; controllers &rarr; api &rarr; InscripcionApiController.java</div>
+  </li>
+  <li><b>Entidad Modelo JPA (Líneas 1 a 91):</b><br>
+    <div class="ruta-box">gym-tobyfit-vs &rarr; gym-tobyfit &rarr; src &rarr; main &rarr; java &rarr; com &rarr; gym &rarr; gym_tobifit &rarr; models &rarr; Inscripcion.java</div>
+  </li>
+  <li><b>Repositorio Spring Data JPA (Líneas 1 a 15):</b><br>
+    <div class="ruta-box">gym-tobyfit-vs &rarr; gym-tobyfit &rarr; src &rarr; main &rarr; java &rarr; com &rarr; gym &rarr; gym_tobifit &rarr; repositories &rarr; InscripcionRepository.java</div>
+  </li>
+</ul>
+
+<p><b>Ubicación en la Interfaz (Angular):</b></p>
+<ul>
+  <li><b>Servicio HTTP (Líneas 111 a 117):</b><br>
+    <div class="ruta-box">frontend &rarr; src &rarr; app &rarr; services &rarr; gym-api.service.ts</div>
+  </li>
+  <li><b>Lógica del Componente (Líneas 412 a 427, método <code>guardarInscripcion()</code>):</b><br>
+    <div class="ruta-box">frontend &rarr; src &rarr; app &rarr; app.ts</div>
+  </li>
+  <li><b>Formulario y Tabla Visual (Líneas 231 a 299):</b><br>
+    <div class="ruta-box">frontend &rarr; src &rarr; app &rarr; app.html</div>
+  </li>
+</ul>
+
+<p><b>Cómo se conecta con la interfaz:</b><br>
+El usuario en el navegador entra al módulo <i>Inscripciones</i> en <code>http://localhost:4200/</code>, selecciona un socio y una membresía. Al pulsar <i>Registrar inscripción</i>, Angular envía un <code>POST</code> mediante <code>gym-api.service.ts</code> hacia <code>/api/inscripciones</code>. Spring Boot ejecuta las validaciones, calcula el vencimiento en días, persiste en MySQL y devuelve el registro activo, refrescando inmediatamente la tabla en pantalla.</p>
+
+<div class="screenshot-box">
+  <div class="title">[ PEGA AQUÍ LA CAPTURA DEL MÓDULO DE INSCRIPCIONES EN ANGULAR ]</div>
+  <div class="desc">Entra a http://localhost:4200/ con la cuenta ADMIN, abre la pestaña "Inscripciones" y toma la captura del formulario con la tabla.</div>
+</div>
+
+<hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 24px 0;">
+
+<!-- PROCESO 2 -->
+<h3>Proceso #2: Asignación y Control de Rutinas de Entrenamiento</h3>
+<p><b>¿Por qué cumple como proceso de negocio (no CRUD)?</b><br>
+Implementa una regla de elegibilidad por rol (valida que únicamente usuarios con rol <code>USUARIO</code> puedan recibir rutinas de entrenamiento) y una regla anti-duplicados mediante una consulta derivada de Spring Data JPA (<code>existsByUsuarioIdAndRutinaIdAndEstado</code>) para impedir que un cliente tenga asignada la misma rutina más de una vez en estado <code>ACTIVA</code>.</p>
+
+<p><b>Ubicación en el Backend (Spring JPA):</b></p>
+<ul>
+  <li><b>Lógica del Proceso y Validaciones (Líneas 32 a 66):</b><br>
+    <div class="ruta-box">gym-tobyfit-vs &rarr; gym-tobyfit &rarr; src &rarr; main &rarr; java &rarr; com &rarr; gym &rarr; gym_tobifit &rarr; services &rarr; AsignacionRutinaService.java</div>
+  </li>
+  <li><b>Controlador REST (Líneas 41 a 57):</b><br>
+    <div class="ruta-box">gym-tobyfit-vs &rarr; gym-tobyfit &rarr; src &rarr; main &rarr; java &rarr; com &rarr; gym &rarr; gym_tobifit &rarr; controllers &rarr; api &rarr; AsignacionRutinaApiController.java</div>
+  </li>
+  <li><b>Entidad Modelo JPA (Líneas 1 a 47):</b><br>
+    <div class="ruta-box">gym-tobyfit-vs &rarr; gym-tobyfit &rarr; src &rarr; main &rarr; java &rarr; com &rarr; gym &rarr; gym_tobifit &rarr; models &rarr; AsignacionRutina.java</div>
+  </li>
+  <li><b>Repositorio Spring Data JPA (Líneas 1 a 14):</b><br>
+    <div class="ruta-box">gym-tobyfit-vs &rarr; gym-tobyfit &rarr; src &rarr; main &rarr; java &rarr; com &rarr; gym &rarr; gym_tobifit &rarr; repositories &rarr; AsignacionRutinaRepository.java</div>
+  </li>
+</ul>
+
+<p><b>Ubicación en la Interfaz (Angular):</b></p>
+<ul>
+  <li><b>Servicio HTTP (Líneas 119 a 125):</b><br>
+    <div class="ruta-box">frontend &rarr; src &rarr; app &rarr; services &rarr; gym-api.service.ts</div>
+  </li>
+  <li><b>Lógica del Componente (Líneas 447 a 463, método <code>guardarAsignacionRutina()</code>):</b><br>
+    <div class="ruta-box">frontend &rarr; src &rarr; app &rarr; app.ts</div>
+  </li>
+  <li><b>Formulario y Tabla Visual (Líneas 301 a 367):</b><br>
+    <div class="ruta-box">frontend &rarr; src &rarr; app &rarr; app.html</div>
+  </li>
+</ul>
+
+<p><b>Cómo se conecta con la interfaz:</b><br>
+El usuario hace clic en <i>Asignaciones</i> en el menú superior de Angular, selecciona un socio y una rutina en el formulario y pulsa <i>Asignar rutina</i>. Angular ejecuta la petición <code>POST</code> con <code>{ usuarioId, rutinaId }</code> hacia <code>/api/asignaciones-rutinas</code>. Spring Boot comprueba el rol del socio y verifica con JPA que no esté duplicada. Si es válida, persiste la asignación y Angular actualiza la tabla de rutinas asignadas en pantalla.</p>
+
+<div class="screenshot-box">
+  <div class="title">[ PEGA AQUÍ LA CAPTURA DEL MÓDULO DE ASIGNACIÓN DE RUTINAS EN ANGULAR ]</div>
+  <div class="desc">Entra a la pestaña "Asignaciones", completa el formulario y toma la captura donde se aprecie la asignación registrada.</div>
+</div>
+
+<hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 24px 0;">
+
+<!-- PROCESO 3 -->
+<h3>Proceso #3: Verificación, Cálculo y Liquidación de Promociones / Descuentos</h3>
+<p><b>¿Por qué cumple como proceso de negocio (no CRUD)?</b><br>
+Es un motor de evaluación y cálculo financiero en tiempo real. Valida la vigencia temporal entre fechas (<code>inicio &le; hoy &le; fin</code>), verifica que el estado de la campaña esté activo, corrobora que la tarifa promocional sea menor al precio base y ejecuta cálculos con <code>BigDecimal</code> y redondeo comercial (<code>RoundingMode.HALF_UP</code>) calculando el ahorro monetario exacto y el porcentaje (%) descontado para el cliente.</p>
+
+<p><b>Ubicación en el Backend (Spring JPA):</b></p>
+<ul>
+  <li><b>Lógica del Proceso y Cálculos Financieros (Líneas 40 a 103, método <code>validar()</code>):</b><br>
+    <div class="ruta-box">gym-tobyfit-vs &rarr; gym-tobyfit &rarr; src &rarr; main &rarr; java &rarr; com &rarr; gym &rarr; gym_tobifit &rarr; services &rarr; PromocionService.java</div>
+  </li>
+  <li><b>Controlador REST (Líneas 48 a 62):</b><br>
+    <div class="ruta-box">gym-tobyfit-vs &rarr; gym-tobyfit &rarr; src &rarr; main &rarr; java &rarr; com &rarr; gym &rarr; gym_tobifit &rarr; controllers &rarr; api &rarr; PromocionApiController.java</div>
+  </li>
+  <li><b>DTOs de Intercambio de Datos (Líneas 1 a 15):</b><br>
+    <div class="ruta-box">gym-tobyfit-vs &rarr; gym-tobyfit &rarr; src &rarr; main &rarr; java &rarr; com &rarr; gym &rarr; gym_tobifit &rarr; dto &rarr; ValidarPromocionResponse.java</div>
+  </li>
+</ul>
+
+<p><b>Ubicación en la Interfaz (Angular):</b></p>
+<ul>
+  <li><b>Servicio HTTP (Líneas 127 a 134):</b><br>
+    <div class="ruta-box">frontend &rarr; src &rarr; app &rarr; services &rarr; gym-api.service.ts</div>
+  </li>
+  <li><b>Lógica del Componente (Líneas 364 a 392, método <code>validarYAplicarPromocion()</code>):</b><br>
+    <div class="ruta-box">frontend &rarr; src &rarr; app &rarr; app.ts</div>
+  </li>
+  <li><b>Simulador y Desglose Visual (Líneas 474 a 515):</b><br>
+    <div class="ruta-box">frontend &rarr; src &rarr; app &rarr; app.html</div>
+  </li>
+</ul>
+
+<p><b>Cómo se conecta con la interfaz:</b><br>
+En la pestaña <i>Promociones</i> de Angular, el usuario se ubica en la sección <i>Simulador y Verificador de Descuentos</i>, selecciona una oferta e ingresa el precio regular. Presiona <i>Validar y calcular descuento</i>. Angular envía un <code>POST</code> con <code>{ precioOriginal }</code> a <code>/api/promociones/{id}/validar</code>. Spring Boot comprueba las fechas, calcula el ahorro neto y porcentaje con <code>BigDecimal</code> y retorna el DTO. Angular recibe la respuesta y dibuja las tarjetas interactivas con el precio regular, precio promocional, ahorro neto y porcentaje de descuento.</p>
+
+<div class="screenshot-box">
+  <div class="title">[ PEGA AQUÍ LA CAPTURA DEL SIMULADOR DE DESCUENTOS EN ANGULAR ]</div>
+  <div class="desc">Entra a la pestaña "Promociones", ingresa un precio en el simulador y toma la captura donde se muestre el cálculo en tiempo real.</div>
+</div>
+
+</body>
+</html>
